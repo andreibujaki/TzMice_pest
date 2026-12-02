@@ -1,7 +1,23 @@
 # TzMice_pest v3 — time-aware TZRat confidence hunter
 
 **Article:** [Building a Practical Detection Kit for TZRat Silent Screen Streaming](./LinkedIn-TzMice-Detection-Article.md)  
-**Guides:** [OPERATOR-GUIDE](./docs/OPERATOR-GUIDE.md) · [V3-CHANGELOG](./docs/V3-CHANGELOG.md) · [V2-CHANGELOG](./docs/V2-CHANGELOG.md) · [ATT&CK](./docs/ATTACK-mapping.md)
+**Guides:** [OPERATOR-GUIDE](./docs/OPERATOR-GUIDE.md) · [ATTACK-FLOW](./docs/ATTACK-FLOW.md) · [V3-CHANGELOG](./docs/V3-CHANGELOG.md) · [V2-CHANGELOG](./docs/V2-CHANGELOG.md) · [ATT&CK](./docs/ATTACK-mapping.md)
+
+## How TZRat attacks in real life
+
+Defensive diagrams of the public ESET narrative (sideload → Accessibility → ADB self-pair → silent scrcpy → C2). Full write-up: [docs/ATTACK-FLOW.md](./docs/ATTACK-FLOW.md).
+
+| Diagram | File |
+|---------|------|
+| Threat chain (10 steps) | [linkedin-tzrat-diagram-threat-chain.jpg](./linkedin-tzrat-diagram-threat-chain.jpg) |
+| Operator toolkit | [linkedin-tzrat-diagram-components.jpg](./linkedin-tzrat-diagram-components.jpg) |
+| Silent stream bypass | [linkedin-tzrat-diagram-silent-stream.jpg](./linkedin-tzrat-diagram-silent-stream.jpg) |
+
+```powershell
+python tools\render_tzrat_diagrams.py
+```
+
+![TZRat threat chain](./linkedin-tzrat-diagram-threat-chain.jpg)
 
 Read-only multi-platform hunter for **TZRat** (ESET, Dec 2026).
 

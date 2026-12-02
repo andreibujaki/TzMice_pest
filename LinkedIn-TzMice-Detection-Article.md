@@ -55,6 +55,29 @@ From that point the operator gains shell as UID 2000, coordinate taps without Ac
 
 Samples registered to `https://v3.p9a.xyz` and continued over websocket without additional encryption. ESET published admin-panel domains and IPs in the blog and in [malware-ioc/tzrat](https://github.com/eset/malware-ioc/tree/master/tzrat). Separately, infrastructure associated with `v5.p9a.xyz` overlapped an IP that also hosted a **DarkSword** iOS exploit-chain admin panel on another port. ESET states clearly: no solid proof of operational connection. TzMice_pest encodes that discipline: Android samples are confirmed; shared IP is hunt context for Apple/network modules; overclaiming “TZRat on iPhone” is refused.
 
+### Real-life attack path (diagrams)
+
+The three figures below compress how TZRat behaves once a victim sideloads a Chrome-looking APK. They are defensive illustrations of the public ESET narrative—not attack instructions. A Mermaid companion and hunt mapping live in [`docs/ATTACK-FLOW.md`](./docs/ATTACK-FLOW.md).
+
+**Figure 1 — Threat chain.** Delivery → Accessibility social engineering → overlay cover → Developer options automation → ADB self-pair → `tz-admin@android` → shell UID 2000 / port 5555 → silent scrcpy → C2 → financial impact.
+
+![TZRat threat chain — how the intrusion works in real life](./linkedin-tzrat-diagram-threat-chain.jpg)
+
+**Figure 2 — Operator toolkit.** After Accessibility and self-pair succeed, the implant combines shell taps, silent streaming, keylogging, phishing overlays, sensors/SMS, remote unlock, and optional wipe into a financially motivated remote-access kit.
+
+![TZRat operator toolkit after Accessibility and ADB self-pair](./linkedin-tzrat-diagram-components.jpg)
+
+**Figure 3 — Why the cast icon never appears.** Normal MediaProjection produces a consent dialog and a status-bar cast indicator. TZRat bypasses that path: Accessibility scrapes the pairing code, the phone pairs to itself over loopback, and scrcpy runs as the shell user into a C2 relay—so checklists that only ask “did the user allow screen recording?” miss the intrusion.
+
+![Silent screen stream path — why MediaProjection checklists fail against TZRat](./linkedin-tzrat-diagram-silent-stream.jpg)
+
+Regenerate the JPEGs after edits:
+
+```powershell
+pip install pillow
+python tools\render_tzrat_diagrams.py
+```
+
 ---
 
 ## Part II — Design principles of the TzMice_pest kit
@@ -375,7 +398,7 @@ Exit codes: `0` = no Critical/High; `2` = actionable findings or material diffs.
 
 - Lukas Stefanko, ESET Research — *Silent takeover: New Android malware secretly streams screens* (1 Dec 2026)  
 - ESET malware-ioc — `tzrat` IoCs: https://github.com/eset/malware-ioc/tree/master/tzrat  
-- This repository: `README.md`, `docs/OPERATOR-GUIDE.md`, `docs/V3-CHANGELOG.md`, `docs/ATTACK-mapping.md`, `tzmice.py`, `iocs/tzrat-iocs.json`, `yara/tzrat.yar`
+- This repository: `README.md`, `docs/OPERATOR-GUIDE.md`, `docs/ATTACK-FLOW.md`, `docs/V3-CHANGELOG.md`, `docs/ATTACK-mapping.md`, `tzmice.py`, `iocs/tzrat-iocs.json`, `yara/tzrat.yar`, `tools/render_tzrat_diagrams.py`
 
 ---
 
