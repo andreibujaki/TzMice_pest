@@ -1,0 +1,7 @@
+# TzMice_pest core uses the Python standard library only (3.10+).
+# Dev / CI:
+pytest>=7.0
+
+# Optional external tools (not pip packages):
+#   adb   — Android platform-tools, for live device / bugreport / IR mode
+#   yara  — auto-detected by --use-yara (PATH or tools/yara64.exe)

@@ -1,0 +1,94 @@
+{
+  "family": "TZRat",
+  "kit": "TzMice_pest",
+  "source": [
+    "ESET Research: Silent takeover — New Android malware secretly streams screens (2026-12-01)",
+    "https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/",
+    "https://github.com/eset/malware-ioc/tree/master/tzrat"
+  ],
+  "updated": "2026-12-02",
+  "scope_note": "Confirmed public samples are Android APKs. Shared C2 / admin-panel infra is hunted across Windows, Linux, and Apple network/MDM surfaces. Overlap with DarkSword is possible infrastructure only — not proven same actor.",
+  "detection": "Android/Spy.TZRat.A",
+  "files": [
+    {
+      "sha1": "782DAA66B0B57CB4D475D0409C1CDB35735E3C03",
+      "sha256": "6E7C435EB3A492DC11FCE7660B8C833A5CB27F3D7F394EE39E1C2BD5194011D9",
+      "md5": "51C94EE859488E331EE367FBF9910DF0",
+      "filename": "file.apk",
+      "role": "TZRat spyware",
+      "eset": "Android/Spy.TZRat.A"
+    },
+    {
+      "sha1": "043C2EDA6F91DCDAC7E1CD3CE38232E80B416194",
+      "sha256": "405E5DB480051B5EC14886D8089BF47577A4E0E2BE21119EEF2EEFD8AB4B1F74",
+      "md5": "D798E6000FD9657E6F82BFDB9ECEB169",
+      "filename": "chrome.apk",
+      "role": "TZRat spyware (Chrome impersonation)",
+      "eset": "Android/Spy.TZRat.A"
+    }
+  ],
+  "network": {
+    "domains": [
+      "3z4.xyz",
+      "a2d.pw",
+      "v5.p9a.xyz",
+      "4ad.pw",
+      "13d.pw",
+      "2x1.xyz",
+      "g5k.xyz",
+      "1f46k.sbs",
+      "3gi8r.sbs",
+      "v2.p9a.xyz",
+      "l9t.xyz",
+      "v3.p9a.xyz"
+    ],
+    "ips": [
+      "38.22.89.117",
+      "104.21.20.181",
+      "104.21.58.190",
+      "107.148.150.50",
+      "108.165.255.120",
+      "172.66.42.223",
+      "172.67.180.220",
+      "188.114.97.9"
+    ],
+    "primary_c2": "v3.p9a.xyz",
+    "notes": "Samples registered to https://v3.p9a.xyz then used websocket C2 without extra encryption. Admin panels observed on listed domains/IPs."
+  },
+  "lures": [
+    "coindisco.com/buy/crypto/romania"
+  ],
+  "host_clues": {
+    "paired_device_name": "tz-admin@android",
+    "package_needle": "tianzeadmin",
+    "string_prefixes": ["tz-admin", "tz_config", "tz_keylog", "tz-"],
+    "keylog_db": "tz_keylog.db",
+    "silent_audio": "ka_silence.wav",
+    "native_lib": "libspake2.so",
+    "adb_persist_port": 5555,
+    "disguises": ["chrome", "calculator", "settings", "transparent"],
+    "admin_panel_zh": "天泽远控",
+    "org_zh": "天泽科技"
+  },
+  "related_hunt": {
+    "name": "DarkSword",
+    "confidence": "infra_overlap_only",
+    "ios_versions": ["18.4", "18.5", "18.6", "18.7"],
+    "shared_ip": "38.22.89.117",
+    "note": "DarkSword admin panel reported on same IP as some TZRat panels (different ports). No solid proof of operational link."
+  },
+  "command_needles": [
+    "adb_auto_pair_start",
+    "adb_local_shell",
+    "adb_tunnel_open",
+    "overlay_phish_start",
+    "unlock_credential",
+    "cover_start",
+    "disguise_chrome",
+    "anti_uninstall_set",
+    "start_keylog",
+    "grant_ai_result",
+    "tz_keylog.db",
+    "tz-admin@android"
+  ]
+}

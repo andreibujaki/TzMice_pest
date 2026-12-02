@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local scan / IR outputs (do not publish)
+*-findings.json
+*-findings.sarif
+*.json.bak
+ir-android-out/
+export/
+state/
+iocs/history/
+watch-android.jsonl
+*.log
+case-*.zip
+*.zip
+!fixtures/tzrat-simulated/bugreport.zip
+
+# Generated local reports
+fixtures/**/report.html
+fixtures/**/*-findings.*
+fixtures/**/case-*.zip
+fixtures-*-findings.json
+
+# Editors / OS
+.idea/
+.vscode/
+.cursor/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets / env (never commit)
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json

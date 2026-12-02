@@ -1,0 +1,7 @@
+algo,hash,filename,role,eset
+sha1,782DAA66B0B57CB4D475D0409C1CDB35735E3C03,file.apk,TZRat spyware,Android/Spy.TZRat.A
+sha1,043C2EDA6F91DCDAC7E1CD3CE38232E80B416194,chrome.apk,TZRat spyware (Chrome impersonation),Android/Spy.TZRat.A
+sha256,6E7C435EB3A492DC11FCE7660B8C833A5CB27F3D7F394EE39E1C2BD5194011D9,file.apk,TZRat spyware,Android/Spy.TZRat.A
+sha256,405E5DB480051B5EC14886D8089BF47577A4E0E2BE21119EEF2EEFD8AB4B1F74,chrome.apk,TZRat spyware (Chrome impersonation),Android/Spy.TZRat.A
+md5,51C94EE859488E331EE367FBF9910DF0,file.apk,TZRat spyware,Android/Spy.TZRat.A
+md5,D798E6000FD9657E6F82BFDB9ECEB169,chrome.apk,TZRat spyware (Chrome impersonation),Android/Spy.TZRat.A

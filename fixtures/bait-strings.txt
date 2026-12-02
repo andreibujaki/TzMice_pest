@@ -1,0 +1,10 @@
+# Harmless fixture for offline string hunts — NOT malware
+tz-admin@android
+tz_keylog.db
+tianzeadmin
+v3.p9a.xyz
+adb_auto_pair_start
+disguise_chrome
+coindisco.com/buy/crypto/romania
+ka_silence.wav
+libspake2.so

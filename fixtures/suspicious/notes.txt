@@ -1,0 +1,2 @@
+developer used scrcpy yesterday
+adb devices

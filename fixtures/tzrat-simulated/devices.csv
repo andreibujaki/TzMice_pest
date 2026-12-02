@@ -1,0 +1,3 @@
+device_id,paired_devices,adb_port,accessibility_services,packages,dns_cache
+pixel-lab-1,tz-admin@android,5555,com.tianzeadmin.chrome/.A11y,com.tianzeadmin.chrome,v3.p9a.xyz
+pixel-clean,,,,com.android.chrome,
