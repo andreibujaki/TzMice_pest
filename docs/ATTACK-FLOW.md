@@ -4,6 +4,8 @@ Based on ESET Research (*Silent takeover*, Dec 2026). Defensive documentation on
 
 ## Diagrams (JPEG)
 
+Palette: AryaNet / Bit & Arya mascot tokens — scarlet `#FF1515`, violet `#280B3F`, orange `#FF7206`, soft `#F497A0`, surfaces `#F7F5F8` / `#EFEAF3`.
+
 Regenerate:
 
 ```powershell

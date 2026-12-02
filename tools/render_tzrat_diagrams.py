@@ -9,16 +9,35 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parents[1]
-BG = (248, 249, 251)
-INK = (24, 28, 36)
-MUTED = (90, 98, 110)
-LINE = (55, 65, 80)
-ATTACK = (185, 48, 48)
-TOOLKIT = (180, 100, 30)
-VICTIM = (37, 99, 200)
-C2 = (120, 40, 140)
-CARD = (255, 255, 255)
-BORDER = (30, 34, 42)
+
+# AryaNet / Bit & Arya mascot sheet tokens (D:\Marcsel\Mascot beaver-mascot-bible.md)
+def _hex(h: str) -> tuple[int, int, int]:
+    h = h.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+SCARLET = _hex("#FF1515")       # --mn-primary
+PRIMARY_DARK = _hex("#CF1135")  # polo shade
+VIOLET = _hex("#280B3F")        # --mn-ink
+DEEP_INK = _hex("#1A0729")
+ORANGE = _hex("#FF7206")        # --mn-accent
+SOFT = _hex("#F497A0")          # --mn-accent-soft
+SURFACE = _hex("#F7F5F8")
+SURFACE2 = _hex("#EFEAF3")
+TEXT = _hex("#1F1F1F")
+MUTED_HEX = _hex("#5C5666")
+WHITE = _hex("#FFFFFF")
+
+BG = SURFACE
+INK = TEXT
+MUTED = MUTED_HEX
+LINE = VIOLET
+ATTACK = SCARLET          # attacker / impact
+TOOLKIT = ORANGE          # on-device automation
+VICTIM = SOFT             # victim-visible UI (no teal/cyan)
+C2 = VIOLET               # C2 / silent stream
+CARD = WHITE
+BORDER = DEEP_INK
 
 
 def font(size: int, bold: bool = False):
@@ -86,9 +105,9 @@ def arrow(draw, x1, y1, x2, y2, color=LINE, width=3):
 
 
 def title_block(draw, text, sub, w, title_f, sub_f):
-    draw.text((40, 28), text, font=title_f, fill=INK)
+    draw.text((40, 28), text, font=title_f, fill=VIOLET)
     draw.text((40, 72), sub, font=sub_f, fill=MUTED)
-    draw.line((40, 104, w - 40, 104), fill=(220, 224, 230), width=2)
+    draw.line((40, 104, w - 40, 104), fill=SURFACE2, width=3)
 
 
 def save(img: Image.Image, name: str):
@@ -139,7 +158,7 @@ def render_threat_chain():
 
     d.text(
         (40, H - 48),
-        "Red = attacker / impact   Orange = on-device automation   Purple = C2 / silent stream",
+        "Scarlet = attacker / impact   Orange = on-device automation   Violet = C2 / silent stream   (AryaNet palette)",
         font=sf,
         fill=MUTED,
     )
@@ -215,7 +234,12 @@ def render_components():
     link("unlock", "money", ATTACK, "bottom", "top")
     link("sensors", "money", TOOLKIT, "bottom", "top")
 
-    d.text((40, 920), "Red = attack / impact   Orange = on-device features   Purple = silent stream / C2", font=sf, fill=MUTED)
+    d.text(
+        (40, 920),
+        "Scarlet = attack / impact   Orange = on-device features   Violet = silent stream / C2   (AryaNet palette)",
+        font=sf,
+        fill=MUTED,
+    )
     save(img, "linkedin-tzrat-diagram-components.jpg")
 
 
@@ -276,7 +300,12 @@ def render_silent_stream():
     d.line((ax + aw - 20, ay + 20, ax + 20, ay + ah - 20), fill=ATTACK, width=4)
     link("bypass", "op", ATTACK, "bottom", "top")
 
-    d.text((40, 840), "Blue = victim-visible UI   Orange = automation   Purple = silent stream   Red X = bypassed control", font=sf, fill=MUTED)
+    d.text(
+        (40, 840),
+        "Soft pink = victim-visible UI   Orange = automation   Violet = silent stream   Scarlet X = bypassed control   (AryaNet palette)",
+        font=sf,
+        fill=MUTED,
+    )
     save(img, "linkedin-tzrat-diagram-silent-stream.jpg")
 
 
