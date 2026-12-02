@@ -2,22 +2,40 @@
 
 Based on ESET Research (*Silent takeover*, Dec 2026). Defensive documentation only.
 
-## Diagrams (JPEG)
-
 Palette: AryaNet / Bit & Arya mascot tokens — scarlet `#FF1515`, violet `#280B3F`, orange `#FF7206`, soft `#F497A0`, surfaces `#F7F5F8` / `#EFEAF3`.
 
-Regenerate:
+Regenerate the JPEGs:
 
 ```powershell
 pip install pillow
 python tools\render_tzrat_diagrams.py
 ```
 
-| File | Meaning |
-|------|---------|
-| `linkedin-tzrat-diagram-threat-chain.jpg` | End-to-end intrusion steps |
-| `linkedin-tzrat-diagram-components.jpg` | Operator toolkit after compromise |
-| `linkedin-tzrat-diagram-silent-stream.jpg` | Why the cast icon never appears |
+---
+
+## Figure 1 — Threat chain
+
+End-to-end intrusion: sideloaded fake Chrome → Accessibility → settings automation → ADB self-pair as `tz-admin@android` → shell UID 2000 / port 5555 → silent scrcpy → C2 at `v3.p9a.xyz` → financial impact.
+
+![TZRat threat chain — how the intrusion works in real life](./diagrams/linkedin-tzrat-diagram-threat-chain.jpg)
+
+---
+
+## Figure 2 — Operator toolkit
+
+What the operator can do after Accessibility and ADB self-pair succeed: shell taps, silent streaming, credential theft, persistence, phishing overlays, sensors/SMS, remote unlock, optional wipe, and financial fraud.
+
+![TZRat operator toolkit after Accessibility and ADB self-pair](./diagrams/linkedin-tzrat-diagram-components.jpg)
+
+---
+
+## Figure 3 — Silent screen stream path
+
+Why MediaProjection / cast-icon checklists fail: TZRat bypasses the normal consent path by self-pairing and running scrcpy as the shell user into a C2 relay, so no cast indicator appears.
+
+![Silent screen stream path — why MediaProjection checklists fail against TZRat](./diagrams/linkedin-tzrat-diagram-silent-stream.jpg)
+
+---
 
 ## Threat chain (Mermaid)
 
@@ -68,11 +86,11 @@ flowchart LR
 
 ## Defender touchpoints (TzMice_pest)
 
-| Attack step | What to hunt |
-|-------------|--------------|
-| Sideload | APK hashes / Chrome-named drops on PC |
-| Accessibility | Enabled services tied to unknown packages |
-| Self-pair | `tz-admin@android` in dumpsys / bugreport |
-| Privilege | ADB TCP port `5555` |
-| Stream | scrcpy / `libspake2.so` artifacts |
-| C2 | Published domains/IPs from ESET IoCs |
+| Attack step (see figures) | What to hunt |
+|---------------------------|--------------|
+| Sideload (Fig. 1 step 1) | APK hashes / Chrome-named drops on PC |
+| Accessibility (Fig. 1 step 2) | Enabled services tied to unknown packages |
+| Self-pair (Fig. 1 steps 5–6) | `tz-admin@android` in dumpsys / bugreport |
+| Privilege (Fig. 1 step 7) | ADB TCP port `5555` |
+| Stream (Fig. 1 step 8 / Fig. 3) | scrcpy / `libspake2.so` artifacts |
+| C2 (Fig. 1 step 9 / Fig. 2) | Published domains/IPs from ESET IoCs |

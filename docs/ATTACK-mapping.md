@@ -3,6 +3,8 @@
 Source: ESET TZRat blog, ATT&CK v20.  
 Findings emit `mitre` / `tactic` / `technique` from `signal_id` (see `tzmice/attack.py`). HTML reports and case bundles surface the same mapping for investigators.
 
+Visual attack flow (threat chain, toolkit, silent stream): [ATTACK-FLOW.md](./ATTACK-FLOW.md) · JPEGs in [diagrams/](./diagrams/).
+
 ## Research techniques (ESET narrative)
 
 | Tactic | ID | Name | Kit signal / notes |

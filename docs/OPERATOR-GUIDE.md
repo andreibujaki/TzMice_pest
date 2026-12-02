@@ -2,6 +2,16 @@
 
 Authorized defensive use only. Read-only. Do not probe live C2 beyond normal DNS.
 
+## Threat picture (before you hunt)
+
+How TZRat attacks in real life — use these when briefing or scoping IR. Full narrative: [ATTACK-FLOW.md](./ATTACK-FLOW.md) · long-form: [LinkedIn article](../LinkedIn-TzMice-Detection-Article.md).
+
+![TZRat threat chain](./diagrams/linkedin-tzrat-diagram-threat-chain.jpg)
+
+![TZRat operator toolkit](./diagrams/linkedin-tzrat-diagram-components.jpg)
+
+![Silent screen stream path](./diagrams/linkedin-tzrat-diagram-silent-stream.jpg)
+
 ## Prerequisites
 
 - Python 3.10+

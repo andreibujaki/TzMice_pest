@@ -57,21 +57,21 @@ Samples registered to `https://v3.p9a.xyz` and continued over websocket without 
 
 ### Real-life attack path (diagrams)
 
-The three figures below compress how TZRat behaves once a victim sideloads a Chrome-looking APK. They are defensive illustrations of the public ESET narrative—not attack instructions. A Mermaid companion and hunt mapping live in [`docs/ATTACK-FLOW.md`](./docs/ATTACK-FLOW.md).
+The three figures below compress how TZRat behaves once a victim sideloads a Chrome-looking APK. They are defensive illustrations of the public ESET narrative—not attack instructions. Source files live under [`docs/diagrams/`](./docs/diagrams/). A Mermaid companion and hunt mapping live in [`docs/ATTACK-FLOW.md`](./docs/ATTACK-FLOW.md).
 
 **Figure 1 — Threat chain.** Delivery → Accessibility social engineering → overlay cover → Developer options automation → ADB self-pair → `tz-admin@android` → shell UID 2000 / port 5555 → silent scrcpy → C2 → financial impact.
 
-![TZRat threat chain — how the intrusion works in real life](./linkedin-tzrat-diagram-threat-chain.jpg)
+![TZRat threat chain — how the intrusion works in real life](./docs/diagrams/linkedin-tzrat-diagram-threat-chain.jpg)
 
 **Figure 2 — Operator toolkit.** After Accessibility and self-pair succeed, the implant combines shell taps, silent streaming, keylogging, phishing overlays, sensors/SMS, remote unlock, and optional wipe into a financially motivated remote-access kit.
 
-![TZRat operator toolkit after Accessibility and ADB self-pair](./linkedin-tzrat-diagram-components.jpg)
+![TZRat operator toolkit after Accessibility and ADB self-pair](./docs/diagrams/linkedin-tzrat-diagram-components.jpg)
 
 **Figure 3 — Why the cast icon never appears.** Normal MediaProjection produces a consent dialog and a status-bar cast indicator. TZRat bypasses that path: Accessibility scrapes the pairing code, the phone pairs to itself over loopback, and scrcpy runs as the shell user into a C2 relay—so checklists that only ask “did the user allow screen recording?” miss the intrusion.
 
-![Silent screen stream path — why MediaProjection checklists fail against TZRat](./linkedin-tzrat-diagram-silent-stream.jpg)
+![Silent screen stream path — why MediaProjection checklists fail against TZRat](./docs/diagrams/linkedin-tzrat-diagram-silent-stream.jpg)
 
-Regenerate the JPEGs after edits:
+Regenerate the JPEGs after edits (writes into `docs/diagrams/`):
 
 ```powershell
 pip install pillow
@@ -176,33 +176,33 @@ exit=2
 
 ## Part IV — Mapping tool checks to TZRat tradecraft
 
-A detection tool is only as credible as its mapping to the threat.
+A detection tool is only as credible as its mapping to the threat. Read the rows below against **Figure 1** (threat chain), **Figure 2** (operator toolkit), and **Figure 3** (silent stream bypass) in Part I.
 
-1. **TZRat behavior:** ADB self-pair; paired peer `tz-admin@android`  
-   **What defenders often miss:** Checking only for cast icons  
+1. **TZRat behavior:** ADB self-pair; paired peer `tz-admin@android` *(Fig. 1 steps 5–6)*  
+   **What defenders often miss:** Checking only for cast icons *(Fig. 3)*  
    **TzMice check:** `dumpsys adb` / bugreport paired-device string  
 
-2. **TZRat behavior:** Persist ADB on port 5555  
+2. **TZRat behavior:** Persist ADB on port 5555 *(Fig. 1 step 7)*  
    **What defenders often miss:** Assuming wireless debugging dies with Wi-Fi changes  
    **TzMice check:** `service.adb.tcp.port` / inventory `adb_port`  
 
-3. **TZRat behavior:** scrcpy as shell user for silent stream  
+3. **TZRat behavior:** scrcpy as shell user for silent stream *(Fig. 1 step 8 / Fig. 3)*  
    **What defenders often miss:** Treating scrcpy as always benign  
    **TzMice check:** process/fs clues + correlation weights  
 
-4. **TZRat behavior:** Chrome-impersonating APK / `tianzeadmin`  
+4. **TZRat behavior:** Chrome-impersonating APK / `tianzeadmin` *(Fig. 1 step 1 / Fig. 2)*  
    **What defenders often miss:** Trusting the icon  
    **TzMice check:** package list + hash IoCs + offline APK sweep  
 
-5. **TZRat behavior:** Accessibility + device admin + anti-uninstall  
+5. **TZRat behavior:** Accessibility + device admin + anti-uninstall *(Fig. 1 step 2 / Fig. 2 persistence)*  
    **What defenders often miss:** “User approved something once”  
    **TzMice check:** accessibility / policy owners + MDM inventory fields  
 
-6. **TZRat behavior:** `tz_keylog.db`, `ka_silence.wav`, `libspake2.so`  
+6. **TZRat behavior:** `tz_keylog.db`, `ka_silence.wav`, `libspake2.so` *(Fig. 2 credential theft / persistence)*  
    **What defenders often miss:** Looking only for the APK filename  
    **TzMice check:** artifact/string hunts + optional YARA  
 
-7. **TZRat behavior:** Websocket C2 to `v3.p9a.xyz` and sibling panels  
+7. **TZRat behavior:** Websocket C2 to `v3.p9a.xyz` and sibling panels *(Fig. 1 step 9 / Fig. 2)*  
    **What defenders often miss:** Phone-only thinking  
    **TzMice check:** DNS/hosts on Windows/Linux/Apple + domain needles  
 
@@ -210,7 +210,7 @@ A detection tool is only as credible as its mapping to the threat.
    **What defenders often miss:** Ignoring iOS entirely *or* asserting same actor  
    **TzMice check:** labeled related-hunt findings, not attribution theater  
 
-This mapping is a teaching device. When you brief a CISO, each row says: “ESET described this; our tool looks here.”
+This mapping is a teaching device. When you brief a CISO, each row says: “ESET described this (see the figures); our tool looks here.”
 
 ### MITRE ATT&CK bridge (Mobile)
 
@@ -398,7 +398,7 @@ Exit codes: `0` = no Critical/High; `2` = actionable findings or material diffs.
 
 - Lukas Stefanko, ESET Research — *Silent takeover: New Android malware secretly streams screens* (1 Dec 2026)  
 - ESET malware-ioc — `tzrat` IoCs: https://github.com/eset/malware-ioc/tree/master/tzrat  
-- This repository: `README.md`, `docs/OPERATOR-GUIDE.md`, `docs/ATTACK-FLOW.md`, `docs/V3-CHANGELOG.md`, `docs/ATTACK-mapping.md`, `tzmice.py`, `iocs/tzrat-iocs.json`, `yara/tzrat.yar`, `tools/render_tzrat_diagrams.py`
+- This repository: `README.md`, `docs/OPERATOR-GUIDE.md`, `docs/ATTACK-FLOW.md`, `docs/diagrams/`, `docs/V3-CHANGELOG.md`, `docs/ATTACK-mapping.md`, `tzmice.py`, `iocs/tzrat-iocs.json`, `yara/tzrat.yar`, `tools/render_tzrat_diagrams.py`
 
 ---
 

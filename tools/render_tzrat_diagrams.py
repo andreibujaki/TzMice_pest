@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path(__file__).resolve().parents[1]
+OUT = Path(__file__).resolve().parents[1] / "docs" / "diagrams"
 
 # AryaNet / Bit & Arya mascot sheet tokens (D:\Marcsel\Mascot beaver-mascot-bible.md)
 def _hex(h: str) -> tuple[int, int, int]:
@@ -111,6 +111,7 @@ def title_block(draw, text, sub, w, title_f, sub_f):
 
 
 def save(img: Image.Image, name: str):
+    OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / name
     img.convert("RGB").save(path, "JPEG", quality=92, optimize=True)
     print(f"wrote {path} ({path.stat().st_size} bytes)")

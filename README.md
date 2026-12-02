@@ -5,19 +5,23 @@
 
 ## How TZRat attacks in real life
 
-Defensive diagrams of the public ESET narrative (sideload → Accessibility → ADB self-pair → silent scrcpy → C2). Full write-up: [docs/ATTACK-FLOW.md](./docs/ATTACK-FLOW.md).
-
-| Diagram | File |
-|---------|------|
-| Threat chain (10 steps) | [linkedin-tzrat-diagram-threat-chain.jpg](./linkedin-tzrat-diagram-threat-chain.jpg) |
-| Operator toolkit | [linkedin-tzrat-diagram-components.jpg](./linkedin-tzrat-diagram-components.jpg) |
-| Silent stream bypass | [linkedin-tzrat-diagram-silent-stream.jpg](./linkedin-tzrat-diagram-silent-stream.jpg) |
+Defensive diagrams of the public ESET narrative (sideload → Accessibility → ADB self-pair → silent scrcpy → C2). Full write-up with Mermaid + hunt mapping: [docs/ATTACK-FLOW.md](./docs/ATTACK-FLOW.md). Article: [LinkedIn-TzMice-Detection-Article.md](./LinkedIn-TzMice-Detection-Article.md).
 
 ```powershell
 python tools\render_tzrat_diagrams.py
 ```
 
-![TZRat threat chain](./linkedin-tzrat-diagram-threat-chain.jpg)
+### Figure 1 — Threat chain
+
+![TZRat threat chain](./docs/diagrams/linkedin-tzrat-diagram-threat-chain.jpg)
+
+### Figure 2 — Operator toolkit
+
+![TZRat operator toolkit](./docs/diagrams/linkedin-tzrat-diagram-components.jpg)
+
+### Figure 3 — Silent stream bypass
+
+![Silent screen stream path](./docs/diagrams/linkedin-tzrat-diagram-silent-stream.jpg)
 
 Read-only multi-platform hunter for **TZRat** (ESET, Dec 2026).
 
