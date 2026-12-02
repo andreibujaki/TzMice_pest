@@ -1,4 +1,4 @@
-# Building a Practical Detection Kit for TZRat Silent Screen Streaming
+# Detection Kit for TZRat Silent Screen Streaming
 
 **A long-form article about a read-only, multi-platform hunter for TZRat—what ESET published, what TzMice_pest checks, how confidence scoring and bugreport IR work, how to deploy it on phones and staging hosts, and where it helps.**
 
